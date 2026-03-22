@@ -1,0 +1,95 @@
+/* ═══════════════════════════════════════════
+   GastOS — Retro-Modern Banking
+   Design System v3 — Bottom Nav Edition
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* ── Core: deep forest ink ── */
+  --ink:        #111C12;
+  --ink-2:      #1B2E1D;
+  --ink-3:      #243C26;
+  --gold:       #C9A84C;
+  --gold-2:     #E2C06A;
+  --gold-dim:   rgba(201,168,76,.14);
+  --gold-glow:  rgba(201,168,76,.22);
+
+  /* ── App background ── */
+  --bg:         #F5F1E8;
+  --bg-warm:    #EDE8DC;
+  --bg-card:    #FDFAF4;
+  --bg-raised:  #FFFFFF;
+
+  /* ── Borders ── */
+  --line:       #DDD7C8;
+  --line-soft:  #EAE5D8;
+
+  /* ── Text ── */
+  --t1:         #111C12;
+  --t2:         #3D5240;
+  --t3:         #7B8F7E;
+  --t4:         #B0BDB2;
+
+  /* ── Semantic ── */
+  --up:         #1A7A42;
+  --up-bg:      #E6F5ED;
+  --dn:         #C03A2B;
+  --dn-bg:      #FAECEA;
+
+  /* ── Fonts ── */
+  --serif:   'Fraunces', Georgia, serif;
+  --sans:    'DM Sans', system-ui, sans-serif;
+  --mono:    'DM Mono', 'Courier New', monospace;
+
+  /* ── Space scale ── */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px;
+  --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+
+  /* ── Radius ── */
+  --r-xs:4px; --r-sm:8px; --r-md:14px; --r-lg:20px;
+  --r-xl:28px; --r-pill:999px;
+
+  /* ── Shadows ── */
+  --sh-sm: 0 1px 4px rgba(17,28,18,.07);
+  --sh-md: 0 4px 20px rgba(17,28,18,.09), 0 1px 4px rgba(17,28,18,.06);
+  --sh-lg: 0 16px 48px rgba(17,28,18,.13), 0 4px 12px rgba(17,28,18,.07);
+  --sh-gold: 0 4px 24px rgba(201,168,76,.28);
+  --sh-card: 0 2px 12px rgba(17,28,18,.06), 0 1px 3px rgba(17,28,18,.04);
+
+  /* ── Timing ── */
+  --ease: .2s ease;
+  --spring: .38s cubic-bezier(.34,1.56,.64,1);
+  --smooth: .3s cubic-bezier(.4,0,.2,1);
+
+  /* ── Bottom nav height ── */
+  --nav-h: 72px;
+  --nav-safe: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+}
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { font-size:16px; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--t1);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+h1,h2,h3 {
+  font-family: var(--serif);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+button { font-family:var(--sans); cursor:pointer; border:none; background:none; color:inherit; }
+input,select,textarea { font-family:var(--sans); font-size:1rem; color:inherit; }
+a { color:inherit; text-decoration:none; }
+
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-thumb { background:var(--line); border-radius:4px; }
+:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:var(--r-xs); }
+::selection { background:var(--gold-dim); }

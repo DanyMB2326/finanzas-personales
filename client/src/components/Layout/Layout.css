@@ -1,0 +1,132 @@
+/* Layout.css — Bottom Nav Banking App */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-shell__page {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: var(--nav-safe);
+}
+
+/* ═══════════════════════════════
+   BOTTOM NAVIGATION BAR
+   ═══════════════════════════════ */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  background: var(--ink);
+  border-top: 1px solid rgba(201,168,76,.18);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  z-index: 50;
+
+  /* Frosted look */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Tab item ── */
+.bnav__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--s2) var(--s5);
+  border-radius: var(--r-md);
+  color: rgba(245,241,232,.38);
+  transition: color var(--ease);
+  min-width: 72px;
+  text-decoration: none;
+}
+
+.bnav__tab:hover { color: rgba(245,241,232,.65); }
+
+.bnav__tab--active {
+  color: var(--gold-2);
+}
+
+.bnav__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+}
+
+.bnav__tab--active .bnav__icon {
+  position: relative;
+}
+/* Active dot indicator */
+.bnav__tab--active .bnav__icon::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.bnav__label {
+  font-size: .65rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+/* ── Center FAB ── */
+.bnav__fab-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  top: -8px;
+}
+
+.bnav__fab {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  color: var(--ink);
+  display: flex; align-items:center; justify-content:center;
+  box-shadow: var(--sh-gold), 0 2px 8px rgba(0,0,0,.3);
+  transition: transform var(--spring), box-shadow var(--ease);
+  border: none;
+}
+
+.bnav__fab:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201,168,76,.45), 0 2px 8px rgba(0,0,0,.3);
+}
+
+.bnav__fab:active {
+  transform: scale(0.95);
+}
+
+.bnav__fab-plus {
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--ink);
+  margin-top: -2px;
+}
+
+.bnav__fab-label {
+  font-size: .6rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: rgba(245,241,232,.38);
+}

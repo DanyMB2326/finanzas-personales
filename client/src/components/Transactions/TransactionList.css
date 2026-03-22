@@ -1,0 +1,71 @@
+/* TransactionList.css */
+
+.tx-list { display:flex; flex-direction:column; gap:2px; }
+
+.tx-row {
+  display:grid; grid-template-columns:40px 1fr auto 52px;
+  align-items:center; gap:var(--s3);
+  padding:var(--s3);
+  border-radius:var(--r-sm);
+  transition:background var(--ease);
+  animation:rowIn .25s ease both;
+}
+@keyframes rowIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+
+.tx-row:hover { background:var(--bg-warm); }
+.tx-row:hover .tx-row__btns { opacity:1; }
+
+/* Skeleton */
+.tx-row--skel {
+  height:52px; border-radius:var(--r-sm);
+  background:linear-gradient(90deg,var(--bg-warm) 25%,var(--line-soft) 50%,var(--bg-warm) 75%);
+  background-size:200% 100%; animation:shimmer 1.4s infinite;
+  display:block;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Icon */
+.tx-row__icon {
+  width:36px; height:36px; border-radius:var(--r-sm);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; flex-shrink:0;
+}
+
+/* Info */
+.tx-row__info { min-width:0; display:flex; flex-direction:column; gap:2px; }
+.tx-row__desc {
+  font-size:.875rem; font-weight:500; color:var(--t1);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.tx-row__sub {
+  font-family:var(--mono); font-size:.62rem; color:var(--t3); letter-spacing:.02em;
+}
+
+/* Amount */
+.tx-row__amt {
+  font-family:var(--mono); font-size:.88rem; font-weight:500;
+  white-space:nowrap; letter-spacing:-.02em;
+}
+.tx-row__amt--up { color:var(--up); }
+.tx-row__amt--dn { color:var(--dn); }
+
+/* Action buttons */
+.tx-row__btns {
+  display:flex; gap:3px; opacity:0; transition:opacity var(--ease);
+}
+.tx-row__btn {
+  width:24px; height:24px; border-radius:var(--r-xs);
+  background:var(--bg-warm); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--t3); transition:all var(--ease);
+}
+.tx-row__btn:hover     { background:var(--ink); color:#F5F1E8; border-color:var(--ink); }
+.tx-row__btn--del:hover{ background:var(--dn);  color:#fff;    border-color:var(--dn);  }
+
+/* Empty */
+.tx-empty {
+  display:flex; flex-direction:column; align-items:center; gap:var(--s2);
+  padding:var(--s10) var(--s4); color:var(--t3); text-align:center;
+}
+.tx-empty span { font-size:2.2rem; }
+.tx-empty p { font-family:var(--serif); font-style:italic; font-size:.9rem; }

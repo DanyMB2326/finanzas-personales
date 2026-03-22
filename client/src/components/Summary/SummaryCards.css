@@ -1,0 +1,150 @@
+/* SummaryCards.css — Hero Balance */
+
+.summary-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: 0 var(--s5) var(--s6);
+}
+
+/* ── Hero balance number ── */
+.hero-balance {
+  text-align: center;
+  padding: var(--s4) 0 var(--s2);
+}
+
+.hero-balance__label {
+  font-family: var(--mono);
+  font-size: .65rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(245,241,232,.4);
+  margin-bottom: var(--s2);
+}
+
+.hero-balance__skeleton {
+  height: 3.5rem;
+  width: 60%;
+  margin: 0 auto;
+  background: rgba(245,241,232,.08);
+  border-radius: var(--r-sm);
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.hero-balance__amount {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 8vw, 3.8rem);
+  font-weight: 700;
+  color: #F5F1E8;
+  letter-spacing: -.05em;
+  line-height: 1;
+  animation: countIn .5s var(--spring) both;
+}
+@keyframes countIn { from{opacity:0;transform:translateY(10px) scale(.96)} to{opacity:1;transform:none} }
+
+.hero-balance__amount--neg { color: #F87171; }
+
+.hero-balance__status {
+  font-size: .75rem;
+  color: rgba(245,241,232,.38);
+  margin-top: var(--s2);
+  font-style: italic;
+}
+
+/* ── Stat chips ── */
+.stat-chips {
+  display: flex;
+  gap: var(--s3);
+}
+
+.stat-chip {
+  flex: 1;
+  background: rgba(245,241,232,.07);
+  border: 1px solid rgba(245,241,232,.1);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s3);
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  animation: chipIn .4s var(--spring) both;
+}
+.stat-chip:nth-child(2) { animation-delay:.06s; }
+.stat-chip:nth-child(3) { animation-delay:.12s; }
+
+@keyframes chipIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:none} }
+
+.stat-chip__icon {
+  font-size: .9rem;
+  font-weight: 700;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items:center; justify-content:center;
+  flex-shrink: 0;
+  font-family: var(--mono);
+}
+
+.stat-chip--up .stat-chip__icon { background:rgba(74,222,128,.15); color:#4ADE80; }
+.stat-chip--dn .stat-chip__icon { background:rgba(248,113,113,.15); color:#F87171; }
+.stat-chip--save .stat-chip__icon { background:rgba(201,168,76,.15); color:var(--gold-2); }
+
+.stat-chip__body {
+  display: flex; flex-direction:column; gap:1px; min-width:0;
+}
+
+.stat-chip__label {
+  font-family: var(--mono);
+  font-size: .58rem; letter-spacing:.1em; text-transform:uppercase;
+  color: rgba(245,241,232,.35);
+}
+
+.stat-chip__value {
+  font-family: var(--mono);
+  font-size: .82rem; font-weight:500;
+  color: rgba(245,241,232,.88);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* ── Spend bar ── */
+.spend-bar {
+  background: rgba(245,241,232,.06);
+  border: 1px solid rgba(245,241,232,.1);
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.spend-bar__track {
+  height: 6px;
+  background: rgba(245,241,232,.1);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.spend-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4ADE80, #22C55E);
+  border-radius: var(--r-pill);
+  transition: width 1s cubic-bezier(.34,1.4,.64,1);
+}
+.spend-bar__fill--warn   { background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+.spend-bar__fill--danger { background: linear-gradient(90deg, #F87171, #EF4444); }
+
+.spend-bar__labels {
+  display: flex; justify-content:space-between; align-items:center;
+  font-family: var(--mono);
+  font-size: .64rem;
+  color: rgba(245,241,232,.38);
+}
+.spend-bar__labels strong { color: rgba(245,241,232,.75); }
+.spend-bar__remain { color: rgba(245,241,232,.5); }
+
+/* Mobile */
+@media (max-width:400px) {
+  .stat-chip__value { font-size:.72rem; }
+  .stat-chips { gap:var(--s2); }
+}
