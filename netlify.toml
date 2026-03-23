@@ -2,6 +2,7 @@
 # netlify.toml — Configuración de deploy para Netlify
 # ─────────────────────────────────────────
 
+
 [build]
   base    = "client"
   command = "npm install && npm run build"
