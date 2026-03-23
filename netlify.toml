@@ -1,0 +1,15 @@
+# ─────────────────────────────────────────
+# netlify.toml — Configuración de deploy para Netlify
+# ─────────────────────────────────────────
+
+[build]
+  base    = "client"
+  command = "npm run build"
+  publish = "dist"
+
+# Redirigir todas las rutas al index.html
+# (necesario para React Router en producción)
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

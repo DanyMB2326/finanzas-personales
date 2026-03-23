@@ -1,0 +1,27 @@
+# ── Node ──
+node_modules/
+npm-debug.log*
+
+# ── Base de datos local ──
+server/gastos.db
+server/gastos.db-wal
+server/gastos.db-shm
+
+# ── Variables de entorno (NUNCA subir al repo) ──
+.env
+.env.local
+.env.production
+server/.env
+client/.env
+client/.env.production
+
+# ── Build del cliente ──
+client/dist/
+
+# ── Sistema operativo ──
+.DS_Store
+Thumbs.db
+
+# ── IDEs ──
+.vscode/
+.idea/

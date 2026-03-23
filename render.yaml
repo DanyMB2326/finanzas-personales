@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────
+# render.yaml — Configuración de deploy para Render
+# Sube este archivo en la raíz del repositorio
+# ─────────────────────────────────────────
+
+services:
+  - type: web
+    name: gastos-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      # Pon aquí tu URL de Netlify cuando la tengas:
+      - key: CLIENT_URL
+        value: https://TU-APP.netlify.app
+      # Estas dos las obtienes de Turso (ver README):
+      - key: TURSO_URL
+        sync: false   # Render te pedirá el valor en el dashboard
+      - key: TURSO_TOKEN
+        sync: false   # Render te pedirá el valor en el dashboard
